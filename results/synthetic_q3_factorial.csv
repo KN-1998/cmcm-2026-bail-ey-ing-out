@@ -1,0 +1,13 @@
+closed,notice_s,policy,earlier_start,changed_split,status,clearance_s,remaining_at_180,remaining_strictly_before_180,remaining_at_horizon,assisted_remaining,general_remaining_at_180,assisted_remaining_at_180,general_clearance_s,assisted_clearance_s,peak_terminal_queue,peak_A,peak_B,positive_queue_step_seconds,initial_B,rerouted_from_B
+0,0,staff,0,0,under_180,177,0,0,0,0,0,0,176,177,1014,712,302,167,441,0
+0,0,staff,1,0,under_180,177,0,0,0,0,0,0,176,177,1056,735,321,167,441,0
+0,0,self,0,0,not_under_180,191,61,67,0,0,58,3,190,191,1014,823,191,181,330,0
+0,0,self,0,1,under_180,166,0,0,0,0,0,0,165,166,1014,625,389,156,528,0
+0,0,self,1,0,not_under_180,191,61,67,0,0,58,3,190,191,1056,846,210,181,330,0
+0,0,self,1,1,under_180,166,0,0,0,0,0,0,165,166,1056,648,408,156,528,0
+1,30,staff,0,0,not_under_180,232,309,315,0,0,306,3,231,232,1119,1119,294,222,294,294
+1,30,staff,1,0,not_under_180,232,309,315,0,0,306,3,231,232,1146,1146,294,222,294,294
+1,30,self,0,0,not_under_180,232,309,315,0,0,306,3,231,232,1119,1119,220,222,220,220
+1,30,self,0,1,not_under_180,232,309,315,0,0,306,3,231,232,1119,1119,352,222,352,352
+1,30,self,1,0,not_under_180,232,309,315,0,0,306,3,231,232,1146,1146,220,222,220,220
+1,30,self,1,1,not_under_180,232,309,315,0,0,306,3,231,232,1146,1146,352,222,352,352
