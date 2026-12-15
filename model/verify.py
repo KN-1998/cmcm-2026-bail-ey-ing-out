@@ -1,27 +1,47 @@
+"""Rebuild both generations in a temporary directory and audit published ledgers."""
 from pathlib import Path
 import tempfile
 import unittest
-from reference import write_results
+
+from audit_tables import verify_ledgers
+from paired_results import TABLES as PAIRED_TABLES, write_results as write_paired
+from reference import write_results as write_legacy
 
 ROOT = Path(__file__).resolve().parents[1]
-TABLES = ('synthetic_pairs.csv', 'synthetic_q3_factorial.csv')
+LEGACY_TABLES = ('synthetic_pairs.csv', 'synthetic_q3_factorial.csv')
+TABLES = (*LEGACY_TABLES, *PAIRED_TABLES)
 
 
-def verify_tables(reference):
-    with tempfile.TemporaryDirectory() as tmp:
+def verify_tables(reference, *, tables=TABLES):
+    with tempfile.TemporaryDirectory(prefix='bailey-rebuild-') as tmp:
         rebuilt = Path(tmp)
-        write_results(rebuilt)
-        return [name for name in TABLES
+        if set(LEGACY_TABLES).intersection(tables):
+            write_legacy(rebuilt)
+        if set(PAIRED_TABLES).intersection(tables):
+            write_paired(rebuilt)
+        return [name for name in tables
                 if not (reference / name).is_file()
                 or (rebuilt / name).read_bytes() != (reference / name).read_bytes()]
 
 
-if __name__ == '__main__':
+def main():
     suite = unittest.defaultTestLoader.discover(str(ROOT / 'model'))
-    passed = unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
-    diffs = verify_tables(ROOT / 'results')
+    if not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful():
+        return 1
+    published = ROOT / 'results'
+    try:
+        ledger = verify_ledgers(published)
+    except (KeyError, OSError, ValueError) as err:
+        print(f'Independent ledger audit FAILED: {err}')
+        return 1
+    print(f'Independent ledger audit: {ledger}', flush=True)
+    diffs = verify_tables(published)
     for name in diffs:
         print(f'Frozen table mismatch: {name}')
-    if passed and not diffs:
+    if not diffs:
         print(f'{len(TABLES)} frozen tables reproduced byte for byte.')
-    raise SystemExit(not passed or bool(diffs))
+    return bool(diffs)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

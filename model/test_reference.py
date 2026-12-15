@@ -2,7 +2,7 @@ import unittest
 import tempfile
 from pathlib import Path
 from reference import rows, study, write_results
-from verify import verify_tables
+from verify import LEGACY_TABLES, verify_tables
 
 class ReferenceChecks(unittest.TestCase):
     def test_paired_table(self):
@@ -54,10 +54,10 @@ class ReferenceChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp)
             write_results(output)
-            self.assertEqual(verify_tables(output), [])
+            self.assertEqual(verify_tables(output, tables=LEGACY_TABLES), [])
             with (output / 'synthetic_pairs.csv').open('ab') as f:
                 f.write(b'\n')
-            self.assertEqual(verify_tables(output), ['synthetic_pairs.csv'])
+            self.assertEqual(verify_tables(output, tables=LEGACY_TABLES), ['synthetic_pairs.csv'])
 
 
 if __name__=='__main__': unittest.main()

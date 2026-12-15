@@ -1,0 +1,17 @@
+physical_state,earlier_by_s,side_initial_pct,extra_notice_s,clearance_s,completion_status,deadline_verdict,audience_access,workers_clearance_s,remaining_strict,remaining_180,remaining_horizon,peak_queue,queue_person_s,closed_door_wait_person_s,rerouted,prompted,finished_F,finished_P,finished_D,delta_clearance_s,delta_remaining_strict,delta_remaining_180,delta_remaining_horizon,delta_queue_person_s,delta_closed_door_wait_person_s,delta_peak_queue,delta_rerouted,comparison,totals_worse_on_any_check,groups_worse_on_any_check,stores_worse_on_any_check
+open,0,20,0,175,observed,under_180,assumed_available,,0,0,0,1018,74559,0,0,0,1009,204,116,0,0,0,0,0,0,0,0,same_time_no_increase_in_screen,,,
+open,0,20,20,175,observed,under_180,assumed_available,,0,0,0,1018,74559,0,0,0,1009,204,116,0,0,0,0,0,0,0,0,same_time_no_increase_in_screen,,,
+open,0,40,0,163,observed,under_180,assumed_available,,0,0,0,951,61977,0,0,0,826,387,116,-12,0,0,0,-12582,0,-67,0,faster_with_tradeoff,,,F;extF;extP
+open,0,40,20,163,observed,under_180,assumed_available,,0,0,0,951,61977,0,0,0,826,387,116,-12,0,0,0,-12582,0,-67,0,faster_with_tradeoff,,,F;extF;extP
+open,5,20,0,169,observed,under_180,assumed_available,,0,0,0,1018,74043,0,0,0,1009,204,116,-6,0,0,0,-516,0,0,0,faster_with_tradeoff,,,C;L;O
+open,5,20,20,169,observed,under_180,assumed_available,,0,0,0,1018,74043,0,0,0,1009,204,116,-6,0,0,0,-516,0,0,0,faster_with_tradeoff,,,C;L;O
+open,5,40,0,158,observed,under_180,assumed_available,,0,0,0,946,61698,0,0,0,826,387,116,-17,0,0,0,-12861,0,-72,0,faster_with_tradeoff,,,extF;extP
+open,5,40,20,158,observed,under_180,assumed_available,,0,0,0,946,61698,0,0,0,826,387,116,-17,0,0,0,-12861,0,-72,0,faster_with_tradeoff,,,extF;extP
+single_P,0,20,0,175,observed,under_180,assumed_available,,0,0,0,1017,74607,8,3,0,1009,204,116,0,0,0,0,0,0,0,0,same_time_no_increase_in_screen,,,
+single_P,0,20,20,175,observed,under_180,assumed_available,,0,0,0,1018,75059,103,5,0,1009,204,116,0,0,0,0,452,95,1,2,same_time_with_tradeoff,closed_door_wait_person_s;peak_queue;queue_person_s,A;B;M;O,C;F;L;M;O
+single_P,0,40,0,162,observed,under_180,assumed_available,,0,0,0,949,62279,16,6,0,826,387,116,-13,0,0,0,-12328,8,-68,3,faster_with_tradeoff,closed_door_wait_person_s,M;O,C;extP
+single_P,0,40,20,162,observed,under_180,assumed_available,,0,0,0,964,62797,252,14,0,826,387,116,-13,0,0,0,-11810,244,-53,11,faster_with_tradeoff,closed_door_wait_person_s,M;O,C;extP
+single_P,5,20,0,169,observed,under_180,assumed_available,,0,0,0,1016,74160,28,4,0,1009,204,116,-6,0,0,0,-447,20,-1,1,faster_with_tradeoff,closed_door_wait_person_s,M;O,C;M
+single_P,5,20,20,168,observed,under_180,assumed_available,,0,0,0,1023,74330,128,5,0,1009,204,116,-7,0,0,0,-277,120,6,2,faster_with_tradeoff,closed_door_wait_person_s;peak_queue,A;M;O,C;F;L;M;O;extP
+single_P,5,40,0,157,observed,under_180,assumed_available,,0,0,0,956,62105,59,10,0,826,387,116,-18,0,0,0,-12502,51,-61,7,faster_with_tradeoff,closed_door_wait_person_s,M;O,C;extP
+single_P,5,40,20,157,observed,under_180,assumed_available,,0,0,0,981,62746,331,17,0,826,387,116,-18,0,0,0,-11861,323,-36,14,faster_with_tradeoff,closed_door_wait_person_s,M;O,C;L;extP
