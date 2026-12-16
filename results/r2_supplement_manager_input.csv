@@ -1,0 +1,4 @@
+managers_input,profile,closed,ticks_per_s,policy,response_pct,prompted,required_P,allocator,offset,tie,cue_seed,keep_available_choice,T_s,verdict,status,left_strict,left_180,left_horizon,waiting_person_s
+0,center,F0,1,staff,0,0,204,tick,0,asc,0,0,178.0,under_180,observed,0,0,0,77535.0
+6,center,F0,1,staff,0,0,204,tick,0,asc,0,0,178.0,under_180,observed,0,0,0,77535.0
+12,center,F0,1,staff,0,0,204,tick,0,asc,0,0,178.0,under_180,observed,0,0,0,77535.0

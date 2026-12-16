@@ -1,0 +1,17 @@
+ticks_per_s,allocator,offset,P0,P1,P2,P3
+1,tick,0,8,10,8,10
+1,tick,1,10,8,10,8
+1,tick,2,8,10,8,10
+1,tick,3,10,8,10,8
+1,served,0,9,9,9,9
+1,served,1,9,9,9,9
+1,served,2,9,9,9,9
+1,served,3,9,9,9,9
+2,tick,0,2,4,4,6
+2,tick,1,6,2,4,4
+2,tick,2,4,6,2,4
+2,tick,3,4,4,6,2
+2,served,0,4,4,4,4
+2,served,1,4,4,4,4
+2,served,2,4,4,4,4
+2,served,3,4,4,4,4
