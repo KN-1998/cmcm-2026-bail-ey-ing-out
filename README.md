@@ -14,4 +14,6 @@ Cornell Mathematical Contest in Modeling 往届题训练。这里是**建模交�
 
 Python 3.10+，无需第三方包或题面附件：在仓库执行 `py model/verify.py`（Windows）或 `python3 model/verify.py`。测试和独立台账审查后，应逐字节复现 15 张表。`results/r2_*` 是第二版证据；`results/synthetic_*` 和[旧双队列手算](docs/共享瓶颈手算.md)只作历史回归。[开题稿](docs/建模开题.md)保留当时拟议的模型，不等于第二版实现。复现合成例不等于真实场址外检。
 
+**单独核对 R2 补测。** 在仓库根目录执行 `python -B model/verify_supplement.py`，检查脚本及表格散列、关键数值，另行重建 8 张诊断表（588 行）。只核已发布文件可加 `--tables-only`。详见[补测与条件判定](docs/补测与条件判定.md)。
+
 公开仓库不含题面附件、场馆详细图纸、审查包、原论文文件、私人记录或凭据。复算只依赖原创合成输入。
