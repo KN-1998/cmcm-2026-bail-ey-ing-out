@@ -1,1 +1,2 @@
 results/*.csv text eol=lf
+model/diagnostics_r2_supplement.py text eol=lf

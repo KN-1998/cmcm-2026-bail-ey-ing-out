@@ -12,6 +12,14 @@ Cornell Mathematical Contest in Modeling 往届题训练。这里是**建模交�
 
 ## 公开复算
 
-Python 3.10+，无需第三方包或题面附件：在仓库执行 `py model/verify.py`（Windows）或 `python3 model/verify.py`。测试和独立台账审查后，应逐字节复现 15 张表。`results/r2_*` 是第二版证据；`results/synthetic_*` 和[旧双队列手算](docs/共享瓶颈手算.md)只作历史回归。[开题稿](docs/建模开题.md)保留当时拟议的模型，不等于第二版实现。复现合成例不等于真实场址外检。
+Python 3.10+，只用标准库。在仓库根目录运行 `python -B model/verify.py`（Windows 也可用 `py -3 -B model/verify.py`）。
+
+- 单元测试包含同一名单下的轮转与首选门联合对照、单区容量放宽、辅助组和受阻信息检查，见[复核结论](docs/R2复核与待决问题.md)。
+- 独立读取 72 次运行的台账，另查 80 组时钟配对、16 个 Q3 情景和 76 个逐门情景。逐门表与补测相连，分别检查初始可达性、关门后是否还有建模路径和观测截止状态。
+- 在临时目录重建 15 张基线表（13 张 R2 和 2 张历史回归表）以及 8 张补测表（588 行），与仓库文件逐字节比较。散列清单另计。完整复算需要几分钟。
+
+单查补测运行 `python -B model/verify_supplement.py`。加 `--tables-only` 可只核验已发布的散列、行数和关键数值。[补测说明](docs/补测与条件判定.md)列出 `model/diagnostics_r2_supplement.py` 的单独调用方式。合成例复现不构成场馆验证。
+
+`results/synthetic_*` 和[旧双队列手算](docs/共享瓶颈手算.md)只作历史回归。[开题稿](docs/建模开题.md)保留当时拟议的模型。
 
 公开仓库不含题面附件、场馆详细图纸、审查包、原论文文件、私人记录或凭据。复算只依赖原创合成输入。

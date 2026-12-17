@@ -1,5 +1,5 @@
 """Extra paired diagnostics for CMCM r2. Python 3.10+ standard library.
-Run: python check_r2.py PATH_TO_9294c62 NEW_EMPTY_OUTPUT_PATH
+Run: python -B model/diagnostics_r2_supplement.py . NEW_EMPTY_OUTPUT_OUTSIDE_REPO
 Only a trusted local r2 checkout is needed. No downloaded code or changed sources.
 """
 import csv
@@ -11,24 +11,35 @@ from fractions import Fraction
 from pathlib import Path
 from unittest.mock import patch
 
-if len(sys.argv) != 3 or not __debug__:
-    raise SystemExit(__doc__)
-root = Path(sys.argv[1]).resolve()
-out = Path(sys.argv[2]).resolve()
-sys.dont_write_bytecode = True
-expected = {
-    'paired_network':'fd2a7e5f6fa5c4835b8e0a5c4d40efcfbe48aa364d2fc27569cba97085f39a0f',
-    'paired_cases':'d3ad8d8180962a1da2335b22bc878e12a3bcc1dd2112a4d6cc39a22aed815015'}
-for name, digest in expected.items():
-    data = (root / 'model' / (name+'.py')).read_bytes().replace(b'\r\n', b'\n')
-    if hashlib.sha256(data).hexdigest() != digest:
-        raise SystemExit('Use original 9294c62 checkout: '+name)
-if out.is_relative_to(root):
-    raise SystemExit('Keep output outside the original checkout.')
-out.mkdir(parents=True, exist_ok=True)
-if any(out.iterdir()):
-    raise SystemExit('Choose a new output directory to avoid replacing results.')
-sys.path.insert(0, str(root / 'model'))
+def inputs():
+    """Validate the requested checkout before loading either model module."""
+    if len(sys.argv) != 3 or not __debug__:
+        raise SystemExit(__doc__)
+    root, out = (Path(path).resolve() for path in sys.argv[1:])
+    expected = {
+        'paired_network': {'fd2a7e5f6fa5c4835b8e0a5c4d40efcfbe48aa364d2fc27569cba97085f39a0f'},
+        'paired_cases': {
+            'd3ad8d8180962a1da2335b22bc878e12a3bcc1dd2112a4d6cc39a22aed815015',  # 9294c62
+            'ba34fea722371894866ccdfd8d9bfe83c193c3bb749054a021ce6b60ab5ccf49',  # B12 docstring only
+        },
+    }
+    for name, digests in expected.items():
+        data = (root / 'model' / (name+'.py')).read_bytes().replace(b"\r\n", b"\n")
+        if hashlib.sha256(data).hexdigest() not in digests:
+            raise SystemExit('Unexpected R2 model source: '+name)
+    if out.is_relative_to(root):
+        raise SystemExit('Keep output outside the original checkout.')
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.iterdir()):
+        raise SystemExit('Choose a new output directory to avoid replacing results.')
+    return root, out
+
+
+if __name__ == '__main__':
+    root, out = inputs()
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(root / 'model'))
+
 import paired_cases as pc
 import paired_network as pn
 

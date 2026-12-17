@@ -1,6 +1,6 @@
 """Versioned synthetic fixture for Q2/Q4b and the Q3 mechanism check.
 
-Numbers are designed stress inputs, not parameter estimates. See B01–B11 in
+Numbers are designed stress inputs, not parameter estimates. See B01–B12 in
 Q2-Q4配对协议.md for what each assumption can and cannot support.
 """
 from dataclasses import asdict, dataclass, replace

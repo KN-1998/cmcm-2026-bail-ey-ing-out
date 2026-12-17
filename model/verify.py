@@ -4,6 +4,8 @@ import tempfile
 import unittest
 
 from audit_tables import verify_ledgers
+from audit_scenarios import verify_scenarios
+from verify_supplement import verify_supplement
 from paired_results import TABLES as PAIRED_TABLES, write_results as write_paired
 from reference import write_results as write_legacy
 
@@ -31,15 +33,18 @@ def main():
     published = ROOT / 'results'
     try:
         ledger = verify_ledgers(published)
+        scenarios = verify_scenarios(published)
     except (KeyError, OSError, ValueError) as err:
         print(f'Independent ledger audit FAILED: {err}')
         return 1
     print(f'Independent ledger audit: {ledger}', flush=True)
+    print(f'Scenario summary audit: {scenarios}', flush=True)
     diffs = verify_tables(published)
     for name in diffs:
         print(f'Frozen table mismatch: {name}')
     if not diffs:
-        print(f'{len(TABLES)} frozen tables reproduced byte for byte.')
+        print(f'{len(TABLES)} frozen tables reproduced byte for byte.', flush=True)
+        verify_supplement()
     return bool(diffs)
 
 
