@@ -52,7 +52,8 @@ def replay(case, policy, mode):
     if mode != 'reserve':
         stores, arcs, choose = split_balcony(stores, arcs, choose, tps=case.tps,
                                             nonbinding=mode == 'split_nonbinding')
-    return run(stores, arcs, make_roster(case), choose, trace=True, audit=True)
+    return run(stores, arcs, make_roster(case), choose, allocation=case.allocation,
+               horizon_s=case.horizon_s, ticks_per_s=case.tps, trace=True, audit=True)
 
 
 def diagnostic_rows():
